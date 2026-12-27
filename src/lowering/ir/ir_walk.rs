@@ -29,7 +29,7 @@ pub mod value {
     impl Display for ConstExpr {
         fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
             match self {
-                Self::Str(s) => write!(f, "{}", &s),
+                Self::Str(s) => write!(f, "{}", s),
                 Self::Char(c) => write!(f, "{}", c),
                 Self::Numeric(n) => write!(f, "{}", n),
                 Self::Bool(b) => write!(f, "{}", b),
