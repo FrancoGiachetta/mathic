@@ -1,6 +1,8 @@
 debug/
 target/
 
+.vscode/
+
 **/*.rs.bk
 
 *.pdb
