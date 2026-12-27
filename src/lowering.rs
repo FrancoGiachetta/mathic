@@ -48,7 +48,9 @@ pub fn lower_program(program: &IrModule) -> Result<Ir, LoweringError> {
             }
             TopLevelItem::Func(f) => ir_builder.add_function_decl(f.clone(), None, None)?,
             TopLevelItem::Import(imp) => lower_import(&mut ir_builder, imp)?,
-            TopLevelItem::Struct(s) => ir_builder.add_struct_decl(s.clone(), None)?,
+            TopLevelItem::Struct(s) => {
+                ir_builder.add_struct_decl(s.clone(), None)?;
+            }
         }
     }
 

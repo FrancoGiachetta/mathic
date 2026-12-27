@@ -191,12 +191,16 @@ pub fn get_data_layout_rep(opt_lvl: usize) -> Result<String, CodegenError> {
     unsafe {
         let machine = create_llvm_machine(opt_lvl)?;
         let data_layout = LLVMCreateTargetDataLayout(machine);
-        let data_layout_str = CStr::from_ptr(LLVMCopyStringRepOfTargetData(data_layout));
+        let data_layout_str = LLVMCopyStringRepOfTargetData(data_layout);
+        let result = CStr::from_ptr(data_layout_str)
+            .to_string_lossy()
+            .into_owned();
 
+        LLVMDisposeMessage(data_layout_str);
         LLVMDisposeTargetData(data_layout);
         LLVMDisposeTargetMachine(machine);
 
-        Ok(data_layout_str.to_string_lossy().into_owned())
+        Ok(result)
     }
 }
 
