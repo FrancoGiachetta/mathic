@@ -2,9 +2,9 @@
 
 module {
   // CHECK:      func.func private @__eval_op_
-  // CHECK-SAME: (%arg0: i32) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true> {
-  // CHECK-NEXT:   %0 = symbolic.mul %arg0, %arg0 : (i32, i32) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
-  // CHECK-NEXT:   %1 = symbolic.mul %0, %arg0 : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, i32) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+  // CHECK-SAME: (%arg0: !symbolic.integer<i32>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true> {
+  // CHECK-NEXT:   %0 = symbolic.mul %arg0, %arg0 : (!symbolic.integer<i32>, !symbolic.integer<i32>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+  // CHECK-NEXT:   %1 = symbolic.mul %0, %arg0 : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.integer<i32>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
   // CHECK-NEXT:   return %1 : !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
   // CHECK-NEXT: }
 
