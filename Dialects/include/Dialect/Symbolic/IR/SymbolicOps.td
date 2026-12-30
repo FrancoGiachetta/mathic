@@ -9,7 +9,7 @@ include "mlir/IR/CommonTypeConstraints.td"
 class Symbolic_BinOp<string mnemonic, list<Trait> traits = []>
     : Op<Symbolic_Dialect, mnemonic, !listconcat([Pure], traits)>
 {
-    let arguments = (ins AnyTypeOf<[ SymExpr, NumberType ]> : $lhs, AnyTypeOf<[ SymExpr, NumberType ]> : $rhs);
+    let arguments = (ins AnyTypeOf<[ SymExpr, AnyInteger ]> : $lhs, AnyTypeOf<[ SymExpr, AnyInteger ]> : $rhs);
     let results = (outs SymExpr : $res);
     let assemblyFormat = "$lhs `,` $rhs attr-dict `:` `(` qualified(type($lhs)) `,` qualified(type($rhs)) `)` `->` "
                          "qualified(type($res))";
@@ -37,11 +37,11 @@ def Symbolic_SymOp : Op<Symbolic_Dialect, "sym", [Pure]>
     let assemblyFormat = "$name attr-dict `:` qualified(type($res))";
 }
 
-def Symbolic_EvalOp : Op<Symbolic_Dialect, "eval", []>
+def Symbolic_EvalOp : Op<Symbolic_Dialect, "eval", [Pure]>
 {
     let summary = "Evaluate a symbolic expression substituting a variable with a concrete value";
     let arguments = (ins SymExpr : $expr, StrArrayAttr : $syms, Variadic<AnyInteger> : $values);
-    let results = (outs AnyInteger : $res);
+    let results = (outs Numeric : $res);
     let assemblyFormat =
         "$expr `,` $syms `,` $values attr-dict `:` `(` qualified(type($expr)) `,` type($values) `)` `->` type($res)";
 }
