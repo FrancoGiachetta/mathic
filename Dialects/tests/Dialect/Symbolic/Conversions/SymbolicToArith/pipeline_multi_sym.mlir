@@ -14,22 +14,22 @@ module {
 
   // CHECK-LABEL: func @test_multi_sym
   func.func @test_multi_sym(%x_val: i32, %y_val: i32) -> i32 {
-    %x = symbolic.sym "x" : !symbolic.expr<i32, isSigned = true>
-    %y = symbolic.sym "y" : !symbolic.expr<i32, isSigned = true>
-    %e = symbolic.add %x, %y : (!symbolic.expr<i32, isSigned = true>, !symbolic.expr<i32, isSigned = true>) -> !symbolic.expr<i32, isSigned = true>
+    %x = symbolic.sym "x" : !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+    %y = symbolic.sym "y" : !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+    %e = symbolic.add %x, %y : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.expr<!symbolic.integer<i32>, isSigned = true>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
     // CHECK: call @__eval_op_
-    %res = symbolic.eval %e, ["x", "y"], %x_val, %y_val : (!symbolic.expr<i32, isSigned = true>, i32, i32) -> i32
+    %res = symbolic.eval %e, ["x", "y"], %x_val, %y_val : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, i32, i32) -> i32
     // CHECK: return
     return %res : i32
   }
 
   // CHECK-LABEL: func @test_multi_reordered
   func.func @test_multi_reordered(%x_val: i32, %y_val: i32) -> i32 {
-    %x = symbolic.sym "x" : !symbolic.expr<i32, isSigned = true>
-    %y = symbolic.sym "y" : !symbolic.expr<i32, isSigned = true>
-    %e = symbolic.mul %x, %y : (!symbolic.expr<i32, isSigned = true>, !symbolic.expr<i32, isSigned = true>) -> !symbolic.expr<i32, isSigned = true>
+    %x = symbolic.sym "x" : !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+    %y = symbolic.sym "y" : !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+    %e = symbolic.mul %x, %y : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.expr<!symbolic.integer<i32>, isSigned = true>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
     // CHECK: call @__eval_op_
-    %res = symbolic.eval %e, ["y", "x"], %y_val, %x_val : (!symbolic.expr<i32, isSigned = true>, i32, i32) -> i32
+    %res = symbolic.eval %e, ["y", "x"], %y_val, %x_val : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, i32, i32) -> i32
     // CHECK: return
     return %res : i32
   }

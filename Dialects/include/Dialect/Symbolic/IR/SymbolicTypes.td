@@ -10,13 +10,6 @@ class Symbolic_Type<string name, string typeMnemonic, list<Trait> traits = []>
     let mnemonic = typeMnemonic;
 }
 
-def SymExpr : Symbolic_Type<"SymExpr", "expr">
-{
-    let summary = "A symbolic expression";
-    let parameters = (ins "mlir::IntegerType" : $innerType, "bool" : $isSigned);
-    let assemblyFormat = "`<` $innerType `,` struct($isSigned) `>`";
-}
-
 def Natural : ConfinedAttr<I32Attr, [IntPositive]>, Symbolic_Type<"Natural", "natural">
 {
     let summary = "A natural number";
@@ -46,5 +39,12 @@ def Complex : Symbolic_Type<"Complex", "complex">
 }
 
 def Numeric : AnyTypeOf<[ Natural, Integer, Float, Complex ]>;
+
+def SymExpr : Symbolic_Type<"SymExpr", "expr">
+{
+    let summary = "A symbolic expression";
+    let parameters = (ins Numeric : $innerType, "bool" : $isSigned);
+    let assemblyFormat = "`<` $innerType `,` struct($isSigned) `>`";
+}
 
 #endif // DIALECT_SYMBOLIC_TYPES_

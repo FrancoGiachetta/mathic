@@ -10,11 +10,11 @@ module {
 
   // CHECK-LABEL: func @test_sym_freevar
   func.func @test_sym_freevar(%x_val: i32, %b: i32) -> i32 {
-    %x = symbolic.sym "x" : !symbolic.expr<i32, isSigned = true>
-    %e = symbolic.add %x, %x : (!symbolic.expr<i32, isSigned = true>, !symbolic.expr<i32, isSigned = true>) -> !symbolic.expr<i32, isSigned = true>
-    %s = symbolic.add %e, %b : (!symbolic.expr<i32, isSigned = true>, i32) -> !symbolic.expr<i32, isSigned = true>
+    %x = symbolic.sym "x" : !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+    %e = symbolic.add %x, %x : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.expr<!symbolic.integer<i32>, isSigned = true>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
+    %s = symbolic.add %e, %b : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, i32) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
     // CHECK: call @__eval_op_
-    %res = symbolic.eval %s, ["x"], %x_val : (!symbolic.expr<i32, isSigned = true>, i32) -> i32
+    %res = symbolic.eval %s, ["x"], %x_val : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, i32) -> i32
     // CHECK: return
     return %res : i32
   }
