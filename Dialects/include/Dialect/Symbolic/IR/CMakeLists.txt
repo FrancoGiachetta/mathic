@@ -13,6 +13,8 @@ add_public_tablegen_target(MLIRSymbolicOpsIncGen)
 set(LLVM_TARGET_DEFINITIONS SymbolicTypes.td)
 mlir_tablegen(SymbolicTypes.h.inc   -gen-typedef-decls -typedefs-dialect=symbolic)
 mlir_tablegen(SymbolicTypes.cpp.inc -gen-typedef-defs -typedefs-dialect=symbolic)
+mlir_tablegen(SymbolicTypesInterfaces.h.inc   -gen-type-interface-decls -typedefs-dialect=symbolic)
+mlir_tablegen(SymbolicTypesInterfaces.cpp.inc -gen-type-interface-defs -typedefs-dialect=symbolic)
 add_public_tablegen_target(MLIRSymbolicTypesIncGen)
 
 # Umbrella target for everything generated from this dialect

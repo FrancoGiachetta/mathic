@@ -9,6 +9,8 @@
 #include <mlir/IR/Builders.h>
 #include <mlir/IR/DialectImplementation.h>
 
+#include "Dialect/Symbolic/IR/SymbolicTypesInterfaces.h.inc"
+
 #define GET_TYPEDEF_CLASSES
 #include "Dialect/Symbolic/IR/SymbolicTypes.h.inc"
 

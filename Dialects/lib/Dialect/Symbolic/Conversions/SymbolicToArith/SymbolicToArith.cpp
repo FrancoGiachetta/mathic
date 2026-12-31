@@ -24,9 +24,17 @@ class SymbolicToArithTypeConverter : public TypeConverter
   public:
     SymbolicToArithTypeConverter(MLIRContext *ctx)
     {
-        addConversion([](Type ty) { return ty; });
-        /// For now, every !symbolic.expr is converted to float64.
-        addConversion([](SymExprType exprTy) -> Type { return exprTy.getInnerType(); });
+        // Convert symbolic numeric types and expressions to their underlying
+        // builtin type (e.g. !symbolic.integer<i32> -> i32).
+        addConversion([](Type ty) -> Type {
+            if (auto exprTy = llvm::dyn_cast<SymExprType>(ty))
+                ty = exprTy.getInnerType();
+
+            if (auto numericTy = llvm::dyn_cast<NumericTypeInterface>(ty))
+                return numericTy.getInnerType();
+
+            return ty;
+        });
     }
 };
 
@@ -68,9 +76,12 @@ struct ConvertCast : public OpConversionPattern<UnrealizedConversionCastOp>
             return llvm::failure();
 
         auto inTypes = adaptor.getOperands().getTypes();
-        auto outTypes = op->getResultTypes();
+        SmallVector<Type> outTypes;
 
-        if (inTypes == outTypes)
+        if (llvm::failed(getTypeConverter()->convertTypes(op->getResultTypes(), outTypes)))
+            return llvm::failure();
+
+        if (llvm::equal(inTypes, outTypes))
         {
             rewriter.replaceOp(op, adaptor.getOperands());
             return llvm::success();
