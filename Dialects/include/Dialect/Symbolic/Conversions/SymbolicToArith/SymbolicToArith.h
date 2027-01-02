@@ -4,6 +4,16 @@
 #include <mlir/Dialect/Func/IR/FuncOps.h>
 #include <mlir/Pass/Pass.h>
 
+namespace mlir
+{
+namespace symbolic
+{
+#define GEN_PASS_DECL
+#include "Dialect/Symbolic/Conversions/SymbolicToArith/SymbolicToArith.h.inc"
+
+#define GEN_PASS_REGISTRATION
+#include "Dialect/Symbolic/Conversions//SymbolicToArith/SymbolicToArith.h.inc"
+
 #define BINARY_OP_CONVERTER(SYM_OP, ARITH_OP)                                                                          \
     struct Convert##SYM_OP : public OpConversionPattern<symbolic::SYM_OP##Op>                                          \
     {                                                                                                                  \
@@ -27,7 +37,9 @@
                                             ConversionPatternRewriter &rewriter) const override                        \
         {                                                                                                              \
             SymExprType exprTy = llvm::cast<SymExprType>(op.getType());                                                \
-            if (exprTy.getIsSigned())                                                                                  \
+            NumericTypeInterface numericTy = llvm::cast<NumericTypeInterface>(exprTy.getInnerType());                  \
+                                                                                                                       \
+            if (numericTy.isSigned())                                                                                  \
                 rewriter.replaceOp(op.getOperation(), arith::SIGNED_ARITH_OP::create(                                  \
                                                           rewriter, op.getLoc(), adaptor.getLhs(), adaptor.getRhs())); \
             else                                                                                                       \
@@ -36,15 +48,5 @@
             return llvm::success();                                                                                    \
         }                                                                                                              \
     };
-
-namespace mlir
-{
-namespace symbolic
-{
-#define GEN_PASS_DECL
-#include "Dialect/Symbolic/Conversions/SymbolicToArith/SymbolicToArith.h.inc"
-
-#define GEN_PASS_REGISTRATION
-#include "Dialect/Symbolic/Conversions//SymbolicToArith/SymbolicToArith.h.inc"
 } // namespace symbolic
 } // namespace mlir

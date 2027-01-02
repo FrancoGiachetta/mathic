@@ -7,7 +7,7 @@ pub mod symbolic_dialect {
         fn mlirCreateSymbolicExtractEval() -> MlirPass;
         fn mlirCreateSymbolicToArith() -> MlirPass;
         fn mlirInsertSymbolicDialect(registry: MlirDialectRegistry);
-        pub fn getSymExprType(ctx: MlirContext, inner_type: MlirType, is_signed: bool) -> MlirType;
+        pub fn getSymExprType(ctx: MlirContext, inner_type: MlirType) -> MlirType;
     }
 
     pub fn register_symbolic_dialect(registry: &DialectRegistry) {

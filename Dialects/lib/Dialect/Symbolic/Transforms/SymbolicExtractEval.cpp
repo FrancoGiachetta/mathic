@@ -177,7 +177,8 @@ struct EvalOpToFuncPattern : public OpRewritePattern<EvalOp>
             return failure();
 
         SymExprType exprTy = llvm::cast<SymExprType>(op.getExpr().getType());
-        Type innerTy = exprTy.getInnerType();
+        NumericTypeInterface numericTy = llvm::cast<NumericTypeInterface>(exprTy.getInnerType());
+        Type innerTy = numericTy.getInnerType();
         // Represent non-symbolic variables used in the expression.
         DenseSet<Value> freeVars;
         auto values = op.getValues();

@@ -116,16 +116,11 @@ pub mod symbolic {
         }
     }
 
-    pub fn sym_expr_type<'ctx>(
-        ctx: &'ctx Context,
-        inner_type: Type<'ctx>,
-        is_signed: bool,
-    ) -> Type<'ctx> {
+    pub fn sym_expr_type<'ctx>(ctx: &'ctx Context, inner_type: Type<'ctx>) -> Type<'ctx> {
         unsafe {
             Type::from_raw(symbolic_dialect::getSymExprType(
                 ctx.to_raw(),
                 inner_type.to_raw(),
-                is_signed,
             ))
         }
     }

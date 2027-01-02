@@ -144,7 +144,7 @@ impl<'ctx> MathicCodeGen<'ctx> {
                     NumericTy::Float(FloatTy::F32) => Type::float32(self.ctx),
                     NumericTy::Float(FloatTy::F64) => Type::float64(self.ctx),
                 };
-                symbolic::sym_expr_type(self.ctx, inner_type, inner_ty.is_signed())
+                symbolic::sym_expr_type(self.ctx, inner_type)
             }
             MathicType::Void => Type::none(self.ctx),
             MathicType::Adt { index, is_local } => {

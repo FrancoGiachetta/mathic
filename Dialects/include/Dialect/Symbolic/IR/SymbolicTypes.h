@@ -9,12 +9,7 @@
 #include <mlir/IR/Builders.h>
 #include <mlir/IR/DialectImplementation.h>
 
+#include "Dialect/Symbolic/IR/SymbolicTypesInterfaces.h"
+
 #define GET_TYPEDEF_CLASSES
 #include "Dialect/Symbolic/IR/SymbolicTypes.h.inc"
-
-namespace mlir
-{
-namespace symbolic
-{
-} // namespace symbolic
-} // namespace mlir
