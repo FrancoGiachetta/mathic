@@ -18,10 +18,9 @@ extern "C" void mlirInsertSymbolicDialect(MlirDialectRegistry registry)
     mlirDialectHandleInsertDialect(mlirGetDialectHandle__symbolic__(), registry);
 }
 
-MlirType getSymExprType(MlirContext ctx, MlirType innerType, bool isSigned)
+MlirType getSymExprType(MlirContext ctx, MlirType innerType)
 {
-    return wrap(
-        mlir::symbolic::SymExprType::get(unwrap(ctx), llvm::cast<mlir::IntegerType>(unwrap(innerType)), isSigned));
+    return wrap(mlir::symbolic::SymExprType::get(unwrap(ctx), llvm::cast<mlir::IntegerType>(unwrap(innerType))));
 }
 
 using namespace mlir;

@@ -13,6 +13,8 @@ add_mlir_library(MLIRSymbolicDialect
     MLIRSymbolicDialectIncGen
     MLIRSymbolicOpsIncGen
     MLIRSymbolicTypesIncGen
+    MLIRSymbolicOpsInterfacesIncGen
+    MLIRSymbolicTypesInterfacesIncGen
 
   LINK_LIBS PUBLIC
     MLIRIR

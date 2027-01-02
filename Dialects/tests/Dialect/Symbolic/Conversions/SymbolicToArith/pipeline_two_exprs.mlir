@@ -23,13 +23,13 @@
 // CHECK-NOT:     unrealized_conversion_cast
 
 func.func @test_two_exprs(%x_val: i32) -> i32 {
-  %x = symbolic.sym "x" : !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
-  %r1 = symbolic.mul %x, %x : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.expr<!symbolic.integer<i32>, isSigned = true>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
-  %r2 = symbolic.mul %r1, %x : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.expr<!symbolic.integer<i32>, isSigned = true>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
-  %res1 = symbolic.eval %r2, ["x"], %x_val : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, i32) -> !symbolic.integer<i32>
-  %x2 = symbolic.add %x, %x : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.expr<!symbolic.integer<i32>, isSigned = true>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
-  %r3 = symbolic.mul %x2, %x : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, !symbolic.expr<!symbolic.integer<i32>, isSigned = true>) -> !symbolic.expr<!symbolic.integer<i32>, isSigned = true>
-  %res2 = symbolic.eval %r3, ["x"], %x_val : (!symbolic.expr<!symbolic.integer<i32>, isSigned = true>, i32) -> !symbolic.integer<i32>
+  %x = symbolic.sym "x" : !symbolic.expr<!symbolic.integer<i32>>
+  %r1 = symbolic.mul %x, %x : (!symbolic.expr<!symbolic.integer<i32>>, !symbolic.expr<!symbolic.integer<i32>>) -> !symbolic.expr<!symbolic.integer<i32>>
+  %r2 = symbolic.mul %r1, %x : (!symbolic.expr<!symbolic.integer<i32>>, !symbolic.expr<!symbolic.integer<i32>>) -> !symbolic.expr<!symbolic.integer<i32>>
+  %res1 = symbolic.eval %r2, ["x"], %x_val : (!symbolic.expr<!symbolic.integer<i32>>, i32) -> !symbolic.integer<i32>
+  %x2 = symbolic.add %x, %x : (!symbolic.expr<!symbolic.integer<i32>>, !symbolic.expr<!symbolic.integer<i32>>) -> !symbolic.expr<!symbolic.integer<i32>>
+  %r3 = symbolic.mul %x2, %x : (!symbolic.expr<!symbolic.integer<i32>>, !symbolic.expr<!symbolic.integer<i32>>) -> !symbolic.expr<!symbolic.integer<i32>>
+  %res2 = symbolic.eval %r3, ["x"], %x_val : (!symbolic.expr<!symbolic.integer<i32>>, i32) -> !symbolic.integer<i32>
   %c1 = builtin.unrealized_conversion_cast %res1 : !symbolic.integer<i32> to i32
   %c2 = builtin.unrealized_conversion_cast %res2 : !symbolic.integer<i32> to i32
   %res3 = arith.addi %c1, %c2 : i32

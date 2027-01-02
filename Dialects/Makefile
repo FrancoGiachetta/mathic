@@ -17,6 +17,7 @@ fmt:
 		\( -iname 'vcpkg' -o -iname 'builds' \) -prune \
 		-o -type f \( -iname '*.h' -o -iname '*.cpp' -o -iname '*.hpp' \) -print \
 		| clang-format --style=Microsoft -i --files=/dev/stdin
+	find . -name '*.td' -exec clang-format -i --style=file {} +
 
 .PHONY: clean
 clean:
